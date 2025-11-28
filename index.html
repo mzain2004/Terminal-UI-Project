@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hacker's Terminal</title>
+    <link rel="stylesheet" href="hecker_terminal.css" />
+  </head>
+  <body>
+    <canvas id="matrixCanvas"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <main class="terminal-shell" role="main">
+      <header class="terminal-header">
+        <p class="eyebrow">Console session</p>
+        <h1>Hacker Terminal</h1>
+        <p class="status-line">
+          status: <span id="statusText">Idle</span>
+        </p>
+      </header>
+
+      <section class="terminal-window" aria-label="terminal output">
+        <div class="terminal-bar" aria-hidden="true">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span class="window-title">session.log</span>
+        </div>
+        <pre id="terminal" aria-live="polite"><code id="terminalOutput"></code><span class="blinking" aria-hidden="true">█</span></pre>
+      </section>
+
+      <div class="terminal-actions">
+        <button id="restartBtn" type="button">Restart Simulation</button>
+        <button id="speedBtn" type="button" data-state="normal">Speed: Normal</button>
+      </div>
+    </main>
+
+    <script src="hecker_terminal.js"></script>
+  </body>
+</html>
