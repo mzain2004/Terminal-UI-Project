@@ -1,40 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hacker's Terminal</title>
-    <link rel="stylesheet" href="hecker_terminal.css" />
-  </head>
-  <body>
-    <canvas id="matrixCanvas"></canvas>
-    <div class="scanlines" aria-hidden="true"></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A film-prop hacker terminal that plays a made-up story. It connects to nothing.">
+  <meta name="theme-color" content="#0a1f14">
+  <title>Hacker terminal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1f14'/%3E%3Cpath d='M7 9l7 7-7 7M17 23h8' fill='none' stroke='%237dffa8' stroke-width='3.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="tube">
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <h1 class="visually-hidden">Hacker terminal</h1>
+    <div id="screen" tabindex="0" role="region" aria-label="Terminal output">
+      <pre><span id="output"></span><span class="cursor" aria-hidden="true"></span></pre>
+    </div>
+  </main>
 
-    <main class="terminal-shell" role="main">
-      <header class="terminal-header">
-        <p class="eyebrow">Console session</p>
-        <h1>Hacker Terminal</h1>
-        <p class="status-line">
-          status: <span id="statusText">Idle</span>
-        </p>
-      </header>
+  <form id="controls">
+    <p id="status" role="status">Starting</p>
+    <button type="button" id="restart">Restart</button>
+    <button type="button" id="skip">Skip to the end</button>
+    <fieldset>
+      <legend>Speed</legend>
+      <label><input type="radio" name="speed" value="1"><span>Normal</span></label>
+      <label><input type="radio" name="speed" value="3"><span>Fast</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Phosphor</legend>
+      <label><input type="radio" name="phosphor" value="green"><span>Green</span></label>
+      <label><input type="radio" name="phosphor" value="amber"><span>Amber</span></label>
+      <label><input type="radio" name="phosphor" value="white"><span>White</span></label>
+    </fieldset>
+    <button type="button" id="fullscreen">Full screen</button>
+  </form>
 
-      <section class="terminal-window" aria-label="terminal output">
-        <div class="terminal-bar" aria-hidden="true">
-          <span class="dot dot-red"></span>
-          <span class="dot dot-yellow"></span>
-          <span class="dot dot-green"></span>
-          <span class="window-title">session.log</span>
-        </div>
-        <pre id="terminal" aria-live="polite"><code id="terminalOutput"></code><span class="blinking" aria-hidden="true">█</span></pre>
-      </section>
-
-      <div class="terminal-actions">
-        <button id="restartBtn" type="button">Restart Simulation</button>
-        <button id="speedBtn" type="button" data-state="normal">Speed: Normal</button>
-      </div>
-    </main>
-
-    <script src="hecker_terminal.js"></script>
-  </body>
+  <script src="story.js"></script>
+  <script src="rain.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>

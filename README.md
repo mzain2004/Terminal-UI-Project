@@ -1,44 +1,37 @@
-# Hacker Terminal UI
+# Hacker terminal
 
-A single-window hacker console with matrix rain, neon glow, and a story-driven output stream. Perfect as a lightweight backdrop for livestreams, coding playlists, or harmless pranks.
+A film-prop computer terminal: an old monitor that plays a made-up break-in story, with falling digits behind the text. Good for a stream background or a harmless prank. It connects to nothing.
 
-## Features
+Open `index.html` in a browser.
 
-- **Terminal-first layout** that keeps the experience close to a retro console with subtle glassmorphism.
-- **Dynamic typing simulation** that narrates a full intrusion script and auto-scrolls as it prints.
-- **Restart & speed toggles** so you can replay the scene or switch between cinematic and rapid output.
-- **Status indicator** mirroring what the terminal is doing without cluttering the UI.
-- **Matrix rain canvas** that resizes with the viewport for an ambient background.
+## Controls
 
-## Quick Start
+- **Restart** plays the story again, and **Skip to the end** shows all of it
+- **Speed** and **Phosphor** (green, amber or white) are remembered
+- **Full screen** hides the controls. Press `Esc` to leave
 
-1. Clone or download this repository.
-2. Open `index.html` directly in your browser (double-click works fine).
-3. Use **Restart Simulation** or **Speed** to control the experience.
+If your system is set to reduce motion, the story appears at once and the digits stay still.
 
-## Customization Ideas
+## Write your own story
 
-| Want to tweak | Edit here |
+Edit the `STORY` list at the top of `story.js`:
+
+| Line | What it does |
 | --- | --- |
-| Story beats or copy | `scenarioSteps` in `hecker_terminal.js` |
-| Typing speed or pause timing | `SPEEDS` map and each step's `pause` range |
-| Colors / glow | CSS variables at the top of `hecker_terminal.css` |
-| Window chrome | Markup in `index.html` within `.terminal-window` |
+| `{ type: 'open vault' }` | Typed out letter by letter |
+| `{ print: 'vault open' }` | Printed at once |
+| `{ bar: 'uplink' }` | A progress bar that fills up |
+| `{ noise: 6 }` | Six rows of random hex |
 
-## Project Structure
+Add `status: 'Listening'` to change the status, or `pause: 500` to wait half a second.
 
-```
-├── index.html             # Terminal markup and controls
-├── hecker_terminal.css    # Styling, scanlines, and terminal theme
-├── hecker_terminal.js     # Typing simulation + matrix rain
-└── README.md              # Project overview
-```
+## How it's built
 
-## Tech Stack
+| File | Job |
+| --- | --- |
+| `story.js` | The story, and the timing of each step |
+| `app.js` | Shows the steps and handles the controls |
+| `rain.js` | The falling digits |
+| `fonts/` | Sometype Mono, under the SIL Open Font License |
 
-- Vanilla HTML, CSS, and JavaScript
-- Canvas 2D API for the background effect
-
-## License
-
-Provided as-is for personal or educational remixing. Attribution is appreciated but not required.
+Test the story with Node 18 or newer: `node --test tests/story.test.js`

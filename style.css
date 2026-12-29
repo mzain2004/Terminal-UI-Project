@@ -1,0 +1,108 @@
+/* A cathode-ray monitor in its beige case. The tube is the page; the case holds the controls. */
+
+@font-face { font-family: "Sometype Mono"; src: url(fonts/sometype-mono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --glow: #7dffa8;
+  --tube: #0a1f14;
+  --case: #d5cfbd;
+  --case-dark: #aaa28c;
+  --case-ink: #2e2a20;
+}
+[data-phosphor="amber"] { --glow: #ffc457; --tube: #261604; }
+[data-phosphor="white"] { --glow: #e8f1ff; --tube: #161b24; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  margin: 0;
+  padding: clamp(10px, 2.4vmin, 26px) clamp(10px, 2.4vmin, 26px) 0;
+  background: var(--case);
+  color: var(--case-ink);
+  font: 500 16px/1.4 "Sometype Mono", "Courier New", monospace;
+}
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.tube {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  /* Old tubes bulge: each side is a shallow curve */
+  border-radius: 34px / 26px;
+  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--glow) 13%, var(--tube)), var(--tube) 75%);
+  box-shadow: 0 0 0 5px var(--case-ink), 0 0 0 9px var(--case-dark);
+  color: var(--glow);
+}
+
+/* Scan lines, and the darker rim of the glass */
+.tube::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(#0000 0 2px, #00000038 2px 4px);
+  box-shadow: inset 0 0 90px #000a;
+  pointer-events: none;
+}
+
+#rain { position: absolute; width: 100%; height: 100%; opacity: .13; color: inherit; }
+
+#screen {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: clamp(22px, 5vmin, 60px);
+  outline-offset: -12px;
+}
+
+pre {
+  margin: 0;
+  font: 500 clamp(15px, 2.5vmin, 28px)/1.5 "Sometype Mono", "Courier New", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 .5em color-mix(in srgb, var(--glow) 60%, #0000);
+}
+
+.cursor { display: inline-block; width: .6em; height: 1.1em; vertical-align: text-bottom; background: var(--glow); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Controls on the case */
+
+#controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding: 16px 12px 14px; }
+#status { flex: 1 1 190px; margin: 0; }
+/* The power lamp */
+#status::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 10px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 0 2px var(--case-ink), 0 0 10px 3px var(--glow); }
+
+fieldset { display: flex; margin: 0; padding: 0; border: 0; }
+legend { float: left; margin-right: 10px; padding: 5px 0; }
+label input { position: absolute; opacity: 0; }
+
+button, label span { display: block; padding: 5px 12px; border: 0; background: #e7e2d3; box-shadow: 0 3px 0 var(--case-dark); color: inherit; font: inherit; cursor: pointer; }
+button { border-radius: 5px; }
+label:first-of-type span { border-radius: 5px 0 0 5px; }
+label:last-of-type span { border-radius: 0 5px 5px 0; }
+button:hover, label :not(:checked) + span:hover { background: #f4f0e5; }
+button:active, :checked + span { transform: translateY(3px); box-shadow: none; }
+:checked + span { background: var(--case-ink); color: var(--case); }
+
+:focus-visible, :focus-visible + span { outline: 3px solid #1f5fd6; outline-offset: 2px; }
+#screen:focus-visible { outline: 2px dashed var(--glow); outline-offset: -14px; }
+
+:fullscreen #controls { display: none; }
+:fullscreen body { padding-bottom: clamp(10px, 2.4vmin, 26px); }
+
+@media (max-width: 560px) {
+  #controls { gap: 12px 10px; font-size: 15px; }
+  #status { flex-basis: 100%; }
+  button, label span { padding: 6px 10px; }
+  pre { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
